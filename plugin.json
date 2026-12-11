@@ -1,0 +1,16 @@
+{
+    "id": "dmsEmoji",
+    "name": "Emoji",
+    "description": "Launcher search for emoji, accented letters and symbols (arrows, maths, currency, Greek). Unicode 18 data, recents and a preferred skin tone.",
+    "version": "1.0.0",
+    "author": "Matnazar Matnazarov",
+    "license": "MIT",
+    "icon": "emoji_emotions",
+    "type": "launcher",
+    "capabilities": ["launcher"],
+    "component": "./EmojiLauncher.qml",
+    "settings": "./EmojiSettings.qml",
+    "trigger": ":e",
+    "requires_dms": ">=1.4.0",
+    "permissions": ["settings_read", "settings_write"]
+}
