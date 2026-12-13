@@ -19,5 +19,6 @@ ok(s("waving hand", [], 3)[0].ch === "👋🏽", "skin tone");
 ok(s("waving hand", [], 0)[0].ch === "👋", "no tone");
 ok(s("")[0].ch === "😀", "empty shows smileys");
 ok(s("", ["🚀"])[0].ch === "🚀", "recent first");
+ok(s("hand", ["👋🏽"], 3)[0].ch === "👋🏽", "toned recent ranks first");
 ok(s("zzzzqq").length === 0, "no match");
 console.log(bad ? bad + " failed" : "all passed"); process.exit(bad ? 1 : 0);

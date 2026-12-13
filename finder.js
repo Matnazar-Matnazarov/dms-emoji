@@ -54,7 +54,7 @@ function search(query, recents, tone, limit) {
     (recents || []).forEach(function (c, n) { rank[c] = n + 1; });
     if (!q) {
         var out = [], seen = {};
-        (recents || []).slice(0, 30).forEach(function (c) {
+        (recents || []).slice(0, limit).forEach(function (c) {
             for (var i = 0; i < rows.length; i++) {
                 if (rows[i][0] === c || (rows[i][3] && rows[i][3].indexOf(c) >= 0)) {
                     if (!seen[i]) { seen[i] = 1; out.push({ ch: c, name: rows[i][1], group: rows[i][2] }); }
@@ -78,7 +78,10 @@ function search(query, recents, tone, limit) {
             if (a) s = Math.max(s, a + 100000);   // an alias match leads, the plain matches follow
         }
         if (!s) continue;
-        if (rank[row[0]]) s += 5000 - rank[row[0]] * 10;
+        // A recent pick may be stored with a skin tone: look for every form of the row.
+        var n = rank[row[0]] || 0;
+        if (!n && row[3]) for (var f = 0; f < row[3].length && !n; f++) n = rank[row[3][f]] || 0;
+        if (n) s += 5000 - n * 10;
         hits.push({ s: s, row: row });
     }
     hits.sort(function (a, b) { return b.s - a.s; });
