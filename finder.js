@@ -67,7 +67,8 @@ function search(query, recents, tone, limit) {
         return out;
     }
     var tokens = q.split(/\s+/).filter(Boolean);
-    var aliasTokens = ALIASES[q] ? ALIASES[q].split(/\s+/) : null;
+    // hasOwnProperty: a query such as "constructor" must not find Object's own members.
+    var aliasTokens = Object.prototype.hasOwnProperty.call(ALIASES, q) ? ALIASES[q].split(/\s+/) : null;
     var hits = [];
     for (var k = 0; k < index.length; k++) {
         var row = rows[index[k].i];

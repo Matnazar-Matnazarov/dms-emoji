@@ -21,7 +21,9 @@ QtObject {
             return;
         trigger = pluginService.loadPluginData(pluginId, "trigger", ":e");
         skinTone = parseInt(pluginService.loadPluginData(pluginId, "skinTone", 0)) || 0;
-        keepRecent = parseInt(pluginService.loadPluginData(pluginId, "keepRecent", 30)) || 30;
+        // 0 is a real choice (no recents), so only a missing or broken value falls back.
+        const kept = parseInt(pluginService.loadPluginData(pluginId, "keepRecent", 30));
+        keepRecent = isNaN(kept) ? 30 : kept;
         try {
             const saved = JSON.parse(pluginService.loadPluginData(pluginId, "recents", "[]"));
             if (Array.isArray(saved))

@@ -1,4 +1,4 @@
-// node tests/search.test.js
+// node tests/finder.test.js
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const dir = path.join(__dirname, "..");
 const data = fs.readFileSync(dir + "/data.js", "utf8").replace(".pragma library", "");
@@ -11,7 +11,7 @@ ok(s("rocket")[0].ch === "🚀", "rocket");
 ok(s("lol")[0].ch === "😂", "alias lol");
 ok(s("thumbs up")[0].ch === "👍", "thumbs up");
 ok(s("heart")[0].ch === "❤️", "heart first is red heart: " + s("heart")[0].ch);
-ok(s("french e").length === 0 || true, "multiword no crash");
+["constructor", "toString", "__proto__", "hasOwnProperty"].forEach(q => ok(Array.isArray(s(q)), "object member query " + q));
 ok(s("latin small letter e with acute").some(r => r.ch === "é"), "latin e acute");
 ok(s("euro").some(r => r.ch === "€"), "euro sign");
 ok(s("rightwards arrow").some(r => r.ch === "→"), "arrow");
